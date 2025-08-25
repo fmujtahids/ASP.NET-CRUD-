@@ -1,0 +1,41 @@
+@model CRUDModel
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <h2>Edit Todo Task</h2>
+    </div>
+    <div class="col-md-6">
+        <a asp-action="Index" class="btn btn-dark float-end">Go Back</a>
+    </div>
+</div>
+
+<hr />
+
+<div class="container mb-5 mt-5">
+    <div class="row">
+        <form method="post" enctype="multipart/form-data">
+            <div class="col-md-8">
+                <input type="hidden" name="id" id="id" asp-for="@Model.Id" />
+                
+                <div class="form-group mb-3">
+                    <label for="name">Title</label>
+                    <input type="text" class="form-control" id="name" name="name" asp-for="@Model.Name">
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="category">Category</label>
+                    <input type="text" class="form-control" id="category" name="category" asp-for="@Model.Category">
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="description">Description</label>
+                    <input type="text" class="form-control" id="description" name="description" asp-for="@Model.Description">
+                </div>
+
+                <div class="form-group mb-3">
+                    <button type="submit" class="btn btn-primary float-end" asp-action="editTodo">Edit Todo</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

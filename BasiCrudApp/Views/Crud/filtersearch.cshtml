@@ -1,0 +1,41 @@
+@model IEnumerable<CRUDModel>
+
+@if (Model.Count() > 0)
+{
+    <div class="container mt-5">
+        
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-6">
+                <h3>Search Result for @ViewData["SearchResult"] </h3>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6">
+                <a class="btn btn-dark text-white float-end" asp-action="index">Go Back</a>
+            </div>
+        </div>
+        <hr/>
+        <div class="container mt-5 mb-5">
+            <table class="table table-bordered table-responsive text-black">
+                <tr class="bg-dark text-white">
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Todo Title</th>
+                    <th>Description</th>
+                </tr>
+                
+               @foreach (var todo in Model)
+                {
+                    <tr>
+                        <td>@todo.Id</td>
+                        <td>@todo.Category</td>
+                        <td>@todo.Name</td>
+                        <td>@todo.Description</td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <h4>No data to Display</h4>
+}
